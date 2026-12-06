@@ -10,120 +10,46 @@
 
 ```mermaid
 flowchart LR
-    CHAT["Antigravity Chat<br/>(vacation-planner skills)"] -- "git push<br/>trips/*/trip.json" --> REPO[("Private GitHub Repo<br/>jorje95/vacation-planner-plugin")]
-    subgraph TrueNAS["TrueNAS SCALE Docker Container (2MonstruletiPlimbareti)"]
-        SYNC["Git Sync Worker<br/>(every 5m, read-only)"]
-        SCHED["Price Refresher<br/>(Tue & Fri 08:30 + Manual)"]
-        API["Node 22 + Fastify API<br/>+ Static PWA Server"]
-        MAIL["Rich HTML Report Builder<br/>+ Gmail SMTP (nodemailer)"]
-        DB[("SQLite /data/vacation.db<br/>(node:sqlite)")]
-    end
-    REPO -- "HTTPS + PAT" --> SYNC
-    SYNC --> DB
-    SCHED -- "Streamable HTTP MCP" --> KIWI["Kiwi MCP<br/>(https://mcp.kiwi.com)"]
-    SCHED -- "Airbnb Live Check" --> BNB["Airbnb / OpenBnB"]
-    SCHED --> DB
-    API <--> DB
-    API --> MAIL
-    MAIL -- "SMTP TLS" --> INBOX["Recipient Inbox<br/>(Rich HTML Digest)"]
-    PHONE["iOS / Android PWA & Desktop<br/>(Tailscale Serve HTTPS)"] <--> API
+    AGY["Antigravity Chat<br/>(vacation-planner plugin)"] -->|git push trip.json| GH[("Private GitHub Repo<br/>vacation-planner-plugin")]
+    GH -->|read-only git pull every 5m| SYNC["GitSync Worker<br/>(gitSync.ts)"]
+    SYNC --> API["Fastify + React PWA Server<br/>(:8765)"]
+    CRON["node-cron<br/>(Tue & Fri 08:30 Europe/Zurich)"] --> REF["PriceRefresher<br/>(refresher.ts)"]
+    REF -->|Streamable HTTP JSON-RPC| KIWI["Kiwi MCP (min_by price + topOffers)"]
+    REF -->|Live HTTP check| ABNB["Airbnb Listing Checker"]
+    REF -->|Persist snapshots, overrides & alerts| DB[("SQLite WAL<br/>/data/vacation.db")]
+    REF -->|Auto Deal Alert Email| SMTP["Gmail SMTP"]
+    API --> DB
+    API --> MAIL["Rich HTML Report + Gmail SMTP<br/>(report.ts + mailer.ts)"]
+    PWA["Mobile-First React PWA<br/>(LAN + Tailscale HTTPS)"] <-->|REST API + Workbox Cache| API
 ```
 
-## 2. Data Model & SQLite Schema (`/data/vacation.db`)
+## 2. Persistence (`node:sqlite` WAL at `/data/vacation.db`)
 
-Managed via idempotent startup migrations inside `server/src/db.ts` using Node 22 built-in `node:sqlite` (`DatabaseSync`, WAL mode):
+- `flight_snapshots`: `trip_slug`, `watch_id`, `scanned_at`, `source`, `price_chf`, `carrier`, `route`, `departure_date`, `duration_minutes`, `stops`, `cabin_bags`, `checked_bags`, `booking_url`, `google_flights_url`, `top_offers_json`.
+- `stay_snapshots`: `trip_slug`, `stay_id`, `scanned_at`, `available`, `price_chf`, `rating`, `note`.
+- `watch_overrides`: `trip_slug`, `watch_id`, `target_chf`, `active`, `notes`, `updated_at`.
+- `custom_watches`: user-created flight price watches persisted independently of `trip.json`.
+- `trip_alert_settings`: `email_enabled`, `recipients_json`, `min_drop_pct` (10%), `min_drop_chf` (25 CHF).
+- `price_alerts`: deduped 24h deal-trigger log (`previous_chf`, `new_chf`, `target_chf`, `reason`, `booking_url`, `email_sent`).
+- `watch_scan_status`: latest per-watch check outcome (`ok` / `empty` / `error`).
+- `refresh_runs` & `share_logs`: audit trails for scheduled scans and emailed dossiers.
 
-- **`flight_snapshots`**:
-  - `id INTEGER PRIMARY KEY AUTOINCREMENT`
-  - `trip_slug TEXT NOT NULL`
-  - `watch_id TEXT NOT NULL`
-  - `scanned_at TEXT NOT NULL` (ISO-8601 UTC)
-  - `source TEXT NOT NULL` (`kiwi` | `travelpayouts` | `serpapi` | `baseline`)
-  - `price_chf REAL NOT NULL`
-  - `carrier TEXT`
-  - `route TEXT`
-  - `departure_date TEXT`
-  - `duration_minutes INTEGER`
-  - `stops INTEGER`
-  - `cabin_bags INTEGER`
-  - `checked_bags INTEGER`
-  - `booking_url TEXT`
-- **`stay_snapshots`**:
-  - `id INTEGER PRIMARY KEY AUTOINCREMENT`
-  - `trip_slug TEXT NOT NULL`
-  - `stay_id TEXT NOT NULL`
-  - `scanned_at TEXT NOT NULL`
-  - `available INTEGER NOT NULL` (1/0)
-  - `price_chf REAL`
-  - `rating TEXT`
-  - `note TEXT`
-- **`refresh_runs`**:
-  - `id INTEGER PRIMARY KEY AUTOINCREMENT`
-  - `trip_slug TEXT` (NULL = all trips)
-  - `trigger TEXT NOT NULL` (`cron` | `manual` | `startup`)
-  - `started_at TEXT NOT NULL`
-  - `finished_at TEXT`
-  - `status TEXT NOT NULL` (`running` | `ok` | `partial` | `error`)
-  - `summary TEXT`
-- **`share_logs`**:
-  - `id INTEGER PRIMARY KEY AUTOINCREMENT`
-  - `trip_slug TEXT NOT NULL`
-  - `recipients TEXT NOT NULL`
-  - `sent_at TEXT NOT NULL`
-  - `status TEXT NOT NULL` (`sent` | `error`)
-  - `error_message TEXT`
+## 3. Cross-Layer API Contracts
 
-## 3. Shared `trip.json` Contract (`trips/<slug>/trip.json` in `vacation-planner-plugin`)
+- `GET /api/health` — container & scheduler status.
+- `GET /api/trips` — all synced vacations with best flights, combined totals, and deal counts.
+- `GET /api/trips/:slug` — full trip spec + live windows (including `flights[]`, `stays[]`, `staySearchLinks[]`) + watches (`stats`, `verdict`, `topOffers`, `googleFlightsUrl`, `history[]`) + stays (`links[]`) + `alerts[]` + `alertSettings`.
+- `POST /api/sync` — immediate read-only `git pull` of `jorje95/vacation-planner-plugin`.
+- `POST /api/trips/:slug/refresh` — immediate live Kiwi + Airbnb scan for all active watches.
+- `POST /api/trips/:slug/watches` — add custom flight price watch (`201 Created`).
+- `PATCH /api/trips/:slug/watches/:watchId` — update target override (`null` resets) or pause/resume (`active`).
+- `DELETE /api/trips/:slug/watches/:watchId` — delete custom watch.
+- `POST /api/trips/:slug/watches/:watchId/refresh` — scan single watch immediately.
+- `PUT /api/trips/:slug/alert-settings` & `POST /api/trips/:slug/alerts/test` — manage automatic deal-drop email rules.
+- `GET /api/trips/:slug/report.html` & `POST /api/trips/:slug/share-email` — rich HTML holiday report & Gmail SMTP delivery.
 
-```ts
-export interface TripSpec {
-  slug: string;
-  name: string;
-  subtitle: string;
-  status: 'HUNTING' | 'SHORTLISTED' | 'WATCHING' | 'BOOKED' | 'COMPLETED';
-  origin: string; // e.g., "ZRH"
-  currency: 'CHF' | 'EUR' | 'USD';
-  travelers: { adults: number; label: string };
-  durationLabel: string;
-  targetWindowLabel: string;
-  updatedAt: string;
-  highlights: string[];
-  windows: TripWindow[];
-  watches: FlightWatch[];
-  stays: StayItem[];
-  itinerary: ItineraryRoute[];
-  prepChecklist: PrepItem[];
-}
-```
+## 4. Architecture Decision Records (ADRs)
 
-## 4. REST API Contract (`/api/*`)
-
-| Method & Path | Purpose | Response / Payload |
-| :--- | :--- | :--- |
-| `GET /api/health` | Container healthcheck & sync status | `{ ok, version, lastGitSyncAt, nextScheduledScan, smtpConfigured, tripsCount }` |
-| `GET /api/trips` | Sidebar list of all vacations with computed live totals & deal-hit count | `{ trips: TripSummary[], lastGitSyncAt, lastRefreshAt }` |
-| `GET /api/trips/:slug` | Full vacation detail + live latest snapshots + full price history per watch + stay status | `TripDetailResponse` |
-| `POST /api/sync` | Trigger immediate read-only `git pull` of `vacation-planner-plugin` | `{ ok, syncedAt, tripsCount }` |
-| `POST /api/trips/:slug/refresh` | Trigger on-demand live Kiwi flight + stay price refresh for this trip | `{ ok, runId, updatedWatches, dealHits }` |
-| `GET /api/trips/:slug/report.html` | Render & return the rich **`2MonstruletiPlimbareti`** HTML holiday report (for in-app preview or download) | `text/html` |
-| `POST /api/trips/:slug/share-email` | Send the rich HTML **`2MonstruletiPlimbareti`** report via Gmail SMTP | Req: `{ to: string[], subject?: string, note?: string }` → Res: `{ ok, messageId, recipients }` |
-
-## 5. Architecture Decision Records (ADRs)
-
-### ADR-001: Built-in `node:sqlite` Over `better-sqlite3`
-- **Status:** Accepted (2026-12-06)
-- **Context:** Multi-arch Docker builds (`linux/amd64` + `linux/arm64`) on GitHub Actions often slow down or fail compiling native C++ addons under QEMU emulation.
-- **Decision:** Use Node 22's built-in `node:sqlite` (`DatabaseSync`) with WAL mode on `/data/vacation.db`.
-- **Consequences:** Zero native build dependencies, tiny `node:22-slim` image, instant cross-arch builds.
-
-### ADR-002: Read-Only Git Sync + Local SQLite History
-- **Status:** Accepted (2026-12-06)
-- **Context:** Antigravity pushes `trip.json` edits from chat while TrueNAS runs automated scans. Two-way git pushes risk merge conflicts.
-- **Decision:** TrueNAS performs strictly read-only `git pull` (fast-forward/reset to `origin/main`) for trip definitions, while storing all time-series price snapshots in its persistent SQLite volume (seeded automatically with baseline snapshots from `trip.json` on first load).
-- **Consequences:** Zero merge conflicts ever; instantaneous updates within 5 minutes of any chat change.
-
-### ADR-003: Direct Kiwi MCP Streamable HTTP Client (Zero LLM Tokens)
-- **Status:** Accepted (2026-12-06)
-- **Context:** Running an AI agent on every scheduled check wastes tokens and latency for deterministic price lookups.
-- **Decision:** Implement a lightweight TypeScript Streamable HTTP JSON-RPC client directly targeting `https://mcp.kiwi.com` (`tools/call` `search-flight`) inside the Node backend, plus optional Airbnb listing availability fetcher.
-- **Consequences:** Sub-10-second scheduled refreshes at $0 LLM cost.
+- **ADR-001 (SQLite built-in `node:sqlite`)**: Eliminates native C++ builds for reliable multi-arch GHCR builds.
+- **ADR-002 (Git-Backed Read-Only Plans + SQLite Overrides)**: Keeps `trip.json` conflict-free while persisting user target edits, custom watches, alert rules, and snapshot history in `/data/vacation.db`.
+- **ADR-003 (Direct Kiwi MCP + Open-Source Link & Price Discipline)**: Client-side `min_by(price)` selection with top-4 alternatives, deterministic `googleFlightsUrl` (`punitarani/fli`), non-fabricated stay comparison links (`Elnora-AI`), and meaningful-drop gating (`>=10%` & `>=25 CHF` or target hit per `mtnrabi/fare-watch`).

@@ -6,25 +6,25 @@
 
 ---
 
-## 1. Backend Testing Matrix (`Node 22 + Vitest`)
+## 1. Backend Testing Matrix (`Vitest` + `Fastify inject()` + `node:sqlite`)
 
-| Test Target | Tooling | Key Scenarios Covered | Command |
-| :--- | :--- | :--- | :--- |
-| `db.ts` (SQLite persistence & baseline seeding) | Vitest + `:memory:` SQLite | Schema migration idempotency, baseline seeding from `trip.json`, snapshot history ordering, lowest-seen & delta calculation, target-hit detection (`<= target` or `>= 10%` drop) | `pnpm --filter server test` |
-| `report.ts` (Rich HTML email generator) | Vitest | Renders `2MonstruletiPlimbareti` branding, escapes user note / XSS payloads, includes flights table, booking links, stays, itinerary, and custom note | `pnpm --filter server test` |
-| `api.ts` (Fastify HTTP endpoints) | Vitest + Fastify `inject()` | `GET /api/health`, `GET /api/trips`, `GET /api/trips/:slug`, `404` on unknown slug, `GET /api/trips/:slug/report.html`, `POST /api/trips/:slug/share-email` input validation (rejects invalid email addresses, returns clear 503 when SMTP unconfigured) | `pnpm --filter server test` |
+- **Price Tracking & Offer Links (`server.test.ts`):**
+  - Verifies baseline seeding, window `flights[]` (`Kiwi` + `Google Flights`) & `stays[]` link generation, and multi-provider stay comparison links (`Airbnb`, `Booking.com`, `Google Hotels`).
+  - Verifies meaningful-drop gating (ignores `< 25 CHF` micro-wobble on regional hops, triggers on `<= targetChf` or `>=10% & >=25 CHF` drop) and `stats` (`min`, `max`, `avg`, `median`, `trendDirection`) + `verdict`.
+- **Kiwi Client Min-Sort (`server.test.ts`):**
+  - Mocked Kiwi Streamable HTTP MCP returning unsorted fares `[960, 715]` verifies client-side `min_by(price)` picks `715` and captures `topOffers`.
+- **Watch Overrides, Custom Watches & Alert Settings (`server.test.ts`):**
+  - Tests `PATCH /watches/:id` (`targetChf` override + reset to `null`), `POST`/`DELETE /watches` (validation + lifecycle), `PUT /alert-settings`, HTML report XSS escaping + window links, and `share-email` validation (`400` / `503`).
 
-## 2. Frontend / PWA Testing Matrix (`React 19 + Vitest + Testing Library`)
+## 2. Frontend Testing Matrix (`Vitest` + React Testing Library)
 
-| Component | Tooling | Scenarios | Command |
-| :--- | :--- | :--- | :--- |
-| App Shell & Sidebar | Vitest + RTL | Renders `2MonstruletiPlimbareti` sidebar projects, switches tabs (`Overview`, `Flights`, `Stays`, `Itinerary`), toggles Light/Dark/System theme | `pnpm --filter web test` |
-| Share Report Modal | Vitest + RTL | Validates email input, previews/downloads HTML report, displays clear SMTP setup message or sent confirmation | `pnpm --filter web test` |
-| PWA & Production Build | Vite + `tsc --noEmit` | Emits `manifest.webmanifest`, service worker (`sw.js`), SVG/PNG icons, zero TypeScript errors | `pnpm build` |
+- **Dashboard UI (`App.test.tsx`):**
+  - Verifies Overview renders direct clickable flight and stay offer links right inside the Offer Windows table.
+  - Verifies Flights & History renders verdict badges, `Top Live Itineraries Captured`, `+ Track Flight`, `Auto Deal Alerts`, and inline `Edit target price` controls.
+  - Verifies Stays renders multi-provider comparison links (`Airbnb`, `Booking.com`) and Share modal renders preview/download links.
 
-## 3. High-Risk Edge Cases & Failure Modes
+## 3. Verification Commands
 
-1. **Git repo offline / token missing on startup:** App still boots cleanly using local fallback sample/bundled trip data (or previously cloned cache in `/data/repo`) and reports warning in `/api/health`.
-2. **Kiwi MCP rate-limit or transient network error:** Partial refresh succeeds for healthy watches, logs error in `refresh_runs`, never overwrites last known good price with `0` or `NaN`.
-3. **HTML Injection in Share Note:** Any personal note typed into the Share Report modal MUST be HTML-escaped before interpolating into the rich HTML email.
-4. **SMTP Unconfigured:** Clicking Share Report still allows **Preview Report** & **Download HTML**, and shows an actionable banner explaining which `SMTP_*` env vars to set on TrueNAS.
+```bash
+pnpm typecheck && pnpm test && pnpm build
+```

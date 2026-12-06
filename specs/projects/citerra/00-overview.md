@@ -1,11 +1,11 @@
 # Citerra — Stage 1: Overview & Capability Map
 
 - **Project Slug:** `citerra`
-- **Status / Stage:** `Implementation (Slices 1–8 Complete · v0.5.3 · Cloudflare Workers + KV + D1 WEUR Live)`
-- **Tech Stack:** Cloudflare Workers + KV (`CITERRA_CACHE`) + D1 (`citerra-db` WEUR) LIVE (`https://citerra-proxy.citerra-backend.workers.dev`), Firebase Hosting (`https://citerra.web.app`), Vite + React 19 (Chrome MV3 Extension + Chrome Sync), React Native + Expo + Kotlin (Mobile), Evidence Desk Shared UI (`@citerra/ui`)
-- **Workspace / Repo:** `/Users/nitroi/.gemini/antigravity/scratch/citerra` (`github.com/jorje95/citerra` — Private)
+- **Status / Stage:** `Implementation (Slices 1–9 Complete · v0.6.0 · Free Core 0.519 Macro-F1 & In-Page Conflict Highlights)`
+- **Tech Stack:** Cloudflare Workers + KV (`CITERRA_CACHE`) + D1 (`citerra-db` WEUR) LIVE (`https://citerra-proxy.citerra-backend.workers.dev`), Firebase Hosting (`https://citerra.web.app`), Vite + React 19 (Chrome MV3 Extension `v0.6.0` + Disputed-Only DOM Highlights + Chrome Sync), React Native + Expo + Kotlin (Mobile), Evidence Desk Shared UI (`@citerra/ui`)
+- **Workspace / Repo:** `/workspace/citerra` (`github.com/jorje95/citerra` — Private)
 - **Google Drive Living Design Doc:** [`Citerra — Architecture, Factuality & Economics Design Doc`](https://docs.google.com/document/d/1LgM6ScrmqPcp2KjpKu5jNQ1enIE2zAk1WgYiO3JNsiA/edit) (Doc ID: `1LgM6ScrmqPcp2KjpKu5jNQ1enIE2zAk1WgYiO3JNsiA`, Folder: `Citerra app` / `1Wjy8DeSVSfQXRCMjjp48FvXwOGVR9hyi`, Local Source: `docs/DESIGN_DOC.md`)
-- **Last Updated:** 2026-12-01
+- **Last Updated:** 2026-12-06
 
 ---
 

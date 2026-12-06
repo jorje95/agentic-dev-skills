@@ -2,7 +2,7 @@
 
 - **Project Slug:** `2monstruleti-plimbareti`
 - **Parent Spec:** [00-overview.md](./00-overview.md)
-- **Last Updated:** 2026-12-06
+- **Last Updated:** 2026-12-07
 
 ---
 
@@ -25,10 +25,10 @@ flowchart LR
 
 ## 2. Persistence (`node:sqlite` WAL at `/data/vacation.db`)
 
-- `flight_snapshots`: `trip_slug`, `watch_id`, `scanned_at`, `source`, `price_chf`, `carrier`, `route`, `departure_date`, `duration_minutes`, `stops`, `cabin_bags`, `checked_bags`, `booking_url`, `google_flights_url`, `top_offers_json`.
+- `flight_snapshots`: `trip_slug`, `watch_id`, `scanned_at`, `source`, `price_chf`, `carrier`, `route`, `departure_date`, `return_departure_date`, `duration_minutes`, `stops`, `max_layover_minutes`, `cabin_bags`, `checked_bags`, `booking_url`, `google_flights_url`, `top_offers_json`.
 - `stay_snapshots`: `trip_slug`, `stay_id`, `scanned_at`, `available`, `price_chf`, `rating`, `note`.
 - `watch_overrides`: `trip_slug`, `watch_id`, `target_chf`, `active`, `notes`, `updated_at`.
-- `custom_watches`: user-created flight price watches persisted independently of `trip.json`.
+- `custom_watches`: user-created flight price watches (`return_date`, `nights_in_dst_from`, `nights_in_dst_to`, `max_layover_minutes` default `420`) persisted independently of `trip.json`.
 - `trip_alert_settings`: `email_enabled`, `recipients_json`, `min_drop_pct` (10%), `min_drop_chf` (25 CHF).
 - `price_alerts`: deduped 24h deal-trigger log (`previous_chf`, `new_chf`, `target_chf`, `reason`, `booking_url`, `email_sent`).
 - `watch_scan_status`: latest per-watch check outcome (`ok` / `empty` / `error`).
@@ -52,4 +52,5 @@ flowchart LR
 
 - **ADR-001 (SQLite built-in `node:sqlite`)**: Eliminates native C++ builds for reliable multi-arch GHCR builds.
 - **ADR-002 (Git-Backed Read-Only Plans + SQLite Overrides)**: Keeps `trip.json` conflict-free while persisting user target edits, custom watches, alert rules, and snapshot history in `/data/vacation.db`.
-- **ADR-003 (Direct Kiwi MCP + Open-Source Link & Price Discipline)**: Client-side `min_by(price)` selection with top-4 alternatives, deterministic `googleFlightsUrl` (`punitarani/fli`), non-fabricated stay comparison links (`Elnora-AI`), and meaningful-drop gating (`>=10%` & `>=25 CHF` or target hit per `mtnrabi/fare-watch`).
+- **ADR-003 (Direct Kiwi MCP + Open-Source Link & Price Discipline)**: Client-side `min_by(price)` selection with top-4 alternatives, deterministic `googleFlightsUrl` (`punitarani/fli`, including `+through+<returnDate>` for round trips), non-fabricated stay comparison links (`Elnora-AI`), and meaningful-drop gating (`>=10%` & `>=25 CHF` or target hit per `mtnrabi/fare-watch`).
+- **ADR-004 (General ≤ 7h Layover Cap & Round-Trip Support)**: Kiwi MCP lacks a native max-layover parameter, so `kiwiClient.ts` computes segment arrival-to-departure gaps (and duration fallbacks) across outbound + inbound legs and rejects any itinerary with a layover `> maxLayoverMinutes` (default `420` = 7 hours). Round-trip watches (`returnDate`, `nightsInDstFrom`/`To`, `holdBags`) run 1.2s-paced to avoid Kiwi burst throttling.

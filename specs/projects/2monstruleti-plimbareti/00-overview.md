@@ -6,7 +6,7 @@
 - **Tech Stack:** React 19 + TypeScript (Vite PWA), Node 22 + TypeScript (Fastify + built-in `node:sqlite`), Docker multi-arch (`ghcr.io/jorje95/2monstruleti-plimbareti`), TrueNAS SCALE + Tailscale Serve HTTPS
 - **Private Repo:** `jorje95/2monstruleti-plimbareti`
 - **Trip Data Repo:** `jorje95/vacation-planner-plugin` (`trips/<slug>/trip.json` + `trip-plan.md`)
-- **Last Updated:** 2026-12-06
+- **Last Updated:** 2026-12-07
 
 ---
 

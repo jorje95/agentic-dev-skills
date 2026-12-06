@@ -3,7 +3,7 @@
 - **Project Slug:** `2monstruleti-plimbareti`
 - **Spec References:** [00-overview.md](./00-overview.md) | [01-design.md](./01-design.md) | [02-testing-playbook.md](./02-testing-playbook.md)
 - **Workspace:** `/workspace/2monstruleti-plimbareti` (`jorje95/2monstruleti-plimbareti` — Private)
-- **Last Updated:** 2026-12-06
+- **Last Updated:** 2026-12-07
 
 ---
 
@@ -14,6 +14,9 @@
   - Enriched `vacation-planner` skills & `china-japan-spring-2027` (`W-09`, Window B/D OpenBnB stays, Google Flights & multi-provider stay links).
   - Upgraded `2MonstruletiPlimbareti` shared types, `links.ts`, `kiwiClient.ts` (client-side `min_by(price)` + `topOffers`), `db.ts` (overrides, custom watches, alert settings, deduped alert history, stats & verdicts), `refresher.ts` (single-watch refresh + auto deal-alert email), `report.ts`, and `app.ts` REST APIs.
   - Upgraded React PWA (`Overview` flight+stay links per window, interactive `PriceChart` with range filter, target editor, pause/resume, alternatives strip & history log, `FlightTrackerControls`, and `Stays` window filter + comparison links).
+- [x] **Slice 6 (V1.2 — ≤7h Layover Cap Rule, Round-Trip Support & Japan-Only Spring 2027):**
+  - Enforced `<= 7h (420 min)` max layover across `vacation-planner` profile/rules/skills (`2f96313`), applied to `china-japan-spring-2027`, and launched `japan-only-spring-2027` (`J-01`..`J-07` round-trip ZRH↔TYO/KIX + verified Kyoto/Osaka/Tokyo couple stays).
+  - Upgraded `kiwiClient.ts`, `links.ts`, `db.ts`, `refresher.ts`, `report.ts`, `FlightTrackerControls`, `PriceChart`, and `App.tsx` with client-side outbound+inbound layover gap filtering, round-trip `returnDate` tracking, and 1.2s refresh pacing.
 
 ---
 
@@ -22,3 +25,4 @@
 | Date | Slice / Task | Ruling (`Decision — Reason — Impact`) | Spec Files Updated |
 | :--- | :--- | :--- | :--- |
 | 2026-12-06 | Slice 5 | Incorporated open-source travel standards (`mtnrabi/travel-agent-skills`, `punitarani/fli`, `Elnora-AI/elnora-travel`, `wego/skills`): mandatory flight+stay links on every offer window, `min_by(price)` client sort, `>=10% & >=25 CHF` meaningful-drop gating, and SQLite-backed watch overrides/alerts surviving Git sync | `01-design.md`, `02-testing-playbook.md`, `03-implementation-stage.md` |
+| 2026-12-07 | Slice 6 | Enforced hard ≤7h (420m) max layover rule client-side across outbound & inbound legs (Kiwi MCP has no native max-layover filter) + added round-trip tracking (`returnDate`, `nightsInDstFrom`/`To`, `holdBags`) + created `japan-only-spring-2027` | `00-overview.md`, `01-design.md`, `02-testing-playbook.md`, `03-implementation-stage.md` |

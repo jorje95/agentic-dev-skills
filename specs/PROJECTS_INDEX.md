@@ -10,7 +10,12 @@ This is the master index of all projects and their **Hierarchical Living Spec Tr
 
 | Project ID (`slug`) | Project Name | Current Stage | Tech Stack | Spec Tree Root | Workspace / Repo | Last Updated |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+<<<<<<< Updated upstream
 | `citerra` | **Citerra** | `Implementation (V1 Slices 1–9 Complete · v0.6.0 · 0.519 Free Core Macro-F1 & DOM Highlights)` | Cloudflare Workers + KV + D1 WEUR LIVE (`$0/mo`), Firebase Hosting, Gemini Decision 1, Chrome MV3 `v0.6.0` + Disputed-Only DOM Highlights + Chrome Sync, React 19, React Native + Expo + Kotlin | [specs/projects/citerra](./projects/citerra/00-overview.md) | `/workspace/citerra` (`jorje95/citerra` — Private) | 2026-12-06 |
+=======
+| `citerra` | **Citerra** | `Implementation (V1 Slices 1–8 Complete · v0.5.3 KV+D1 Edge Live)` | Cloudflare Workers + KV + D1 WEUR LIVE (`$0/mo`), Firebase Hosting, Gemini Decision 1, Vite MV3 + Chrome Sync, React 19, React Native + Expo + Kotlin | [specs/projects/citerra](./projects/citerra/00-overview.md) | `/Users/nitroi/.gemini/antigravity/scratch/citerra` (`jorje95/citerra` — Private) | 2026-12-01 |
+| `2monstruleti-plimbareti` | **2MonstruletiPlimbareti** | `Implementation (V1 TrueNAS Docker PWA + Rich Email Reports)` | React 19 Vite PWA, Node 22 Fastify + `node:sqlite`, Kiwi MCP + OpenBnB Refresher, Gmail SMTP Rich HTML Reports, Docker GHCR + Tailscale Serve | [specs/projects/2monstruleti-plimbareti](./projects/2monstruleti-plimbareti/00-overview.md) | `/workspace/2monstruleti-plimbareti` (`jorje95/2monstruleti-plimbareti` — Private) | 2026-12-06 |
+>>>>>>> Stashed changes
 
 ---
 

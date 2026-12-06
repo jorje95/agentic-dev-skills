@@ -16,7 +16,7 @@
   - Upgraded React PWA (`Overview` flight+stay links per window, interactive `PriceChart` with range filter, target editor, pause/resume, alternatives strip & history log, `FlightTrackerControls`, and `Stays` window filter + comparison links).
 - [x] **Slice 6 (V1.2 — ≤7h Layover Cap Rule, Round-Trip Support & Japan-Only Spring 2027):**
   - Enforced `<= 7h (420 min)` max layover across `vacation-planner` profile/rules/skills (`2f96313`), applied to `china-japan-spring-2027`, and launched `japan-only-spring-2027` (`J-01`..`J-07` round-trip ZRH↔TYO/KIX + verified Kyoto/Osaka/Tokyo couple stays).
-  - Upgraded `kiwiClient.ts`, `links.ts`, `db.ts`, `refresher.ts`, `report.ts`, `FlightTrackerControls`, `PriceChart`, and `App.tsx` with client-side outbound+inbound layover gap filtering, round-trip `returnDate` tracking, and 1.2s refresh pacing.
+  - Upgraded `kiwiClient.ts`, `links.ts`, `db.ts`, `refresher.ts`, `report.ts`, `FlightTrackerControls`, `PriceChart`, and `App.tsx` with client-side outbound+inbound layover gap filtering, round-trip `returnDate` tracking, and 1.2s refresh pacing. Verified `pnpm typecheck`, `6/6` server tests (including `<=7h` layover & UTC baseline ordering regression), `1/1` web UI test, and production Vite build (`9014e9d` deployed on TrueNAS).
 
 ---
 

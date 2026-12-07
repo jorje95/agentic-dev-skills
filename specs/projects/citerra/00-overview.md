@@ -1,8 +1,8 @@
 # Citerra — Stage 1: Overview & Capability Map
 
 - **Project Slug:** `citerra`
-- **Status / Stage:** `Implementation (Slices 1–10 Complete · v0.7.0 · Crisp Botanical Eucalyptus, Leaf+Checkmark Logo & Editorial Motion)`
-- **Tech Stack:** Cloudflare Workers + KV (`CITERRA_CACHE`) + D1 (`citerra-db` WEUR) LIVE (`https://citerra-proxy.citerra-backend.workers.dev`), Firebase Hosting (`https://citerra.web.app`), Vite + React 19 (Chrome MV3 Extension `v0.7.0` + Disputed-Only DOM Highlights + Chrome Sync), React Native + Expo + Kotlin (Mobile Milestone 2 next), Crisp Botanical Eucalyptus Shared UI (`@citerra/ui`)
+- **Status / Stage:** `Implementation (Slices 1–11 Complete · v0.8.0 · Native Expo iOS/Android Companion, Crisp Botanical Eucalyptus & Motion)`
+- **Tech Stack:** Cloudflare Workers + KV (`CITERRA_CACHE`) + D1 (`citerra-db` WEUR) LIVE (`https://citerra-proxy.citerra-backend.workers.dev`), Firebase Hosting (`https://citerra.web.app`), Vite + React 19 (Chrome MV3 Extension `v0.7.0` + Disputed-Only DOM Highlights + Chrome Sync), Expo SDK 53 + React Native 0.79 + Kotlin `ProcessTextActivity.kt` (`v0.8.0` iOS & Android Companion with SQLCipher & Share Sheet), Crisp Botanical Eucalyptus Shared UI (`@citerra/ui`)
 - **Workspace / Repo:** `/workspace/citerra` (`github.com/jorje95/citerra` — Private)
 - **Google Drive Living Design Doc:** [`Citerra — Architecture, Factuality & Economics Design Doc`](https://docs.google.com/document/d/1LgM6ScrmqPcp2KjpKu5jNQ1enIE2zAk1WgYiO3JNsiA/edit) (Doc ID: `1LgM6ScrmqPcp2KjpKu5jNQ1enIE2zAk1WgYiO3JNsiA`, Folder: `Citerra app` / `1Wjy8DeSVSfQXRCMjjp48FvXwOGVR9hyi`, Local Source: `docs/DESIGN_DOC.md`)
 - **Last Updated:** 2026-12-07
@@ -75,3 +75,6 @@
   - **3-Layer Verification Stack (`< 5.0s` SLA):** (1) Atomic Claim Decomposition (top 2–3 check-worthy claims), (2) Structured Date/Year/Number/Entity Conflict Detector + Wikidata triple verification (`< 15 ms`), (3) Stable Chrome 138+ `LanguageModel` (Gemini Nano) semantic NLI & quote grounding (`2.0s` timeout fallback).
   - **Evidence Desk UX:** Progressive reveal (`< 1.5s` fast pass $\rightarrow$ `< 4.5s` deep pass), per-claim atomic checklist with inline conflict diffs (e.g., `1885 vs. 1879 [1]`), and per-citation stance tags (`Supports` / `Contradicts` / `Context`).
   - **3-Suite Release Gate & Transparency:** Expanded X-FACT (60+ claims, 6 languages, true Precision/Recall/Macro-F1) + Adversarial Perturbation Suite (mutated dates/numbers/locations/negations) + Real-Chrome 5s Latency E2E check, published publicly on `/benchmarks` (`citerra.web.app`) and linked from the extension footer.
+- [x] **Eucalyptus Brand System & Native Mobile Companion (`/grill-me` 2026-12-06 & 2026-12-07):**
+  - **Brand & Motion (`v0.7.0`):** Unified **Crisp Botanical Eucalyptus** (`#F4F7F5`/`#1F5442` light, `#0E1714`/`#7AC7AA` dark), **Stylized Eucalyptus Leaf + Checkmark** emblem, and GPU-only purposeful editorial motion (`prefers-reduced-motion` guarded).
+  - **Mobile Companion (`v0.8.0`):** Native **Expo SDK 53 + React Native 0.79** app with Android `ACTION_PROCESS_TEXT` (`ProcessTextActivity.kt` + Config Plugin) + iOS/Android OS Share Sheet (`expo-share-intent`), on-device public-URL HTML lead-claim extraction (hard private-origin block, URL never sent to proxy), and local encrypted SQLCipher (`expo-sqlite` + `expo-secure-store`) storage; bundled iOS Safari Web Extension & opt-in zero-knowledge E2EE D1 mobile↔Chrome sync deferred to Milestone 3.

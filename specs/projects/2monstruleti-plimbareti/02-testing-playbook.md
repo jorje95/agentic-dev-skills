@@ -22,7 +22,8 @@
 - **Dashboard UI (`App.test.tsx`):**
   - Verifies Overview renders direct clickable flight and stay offer links right inside the Offer Windows table.
   - Verifies Flights & History renders verdict badges, `Top Live Itineraries Captured`, `+ Track Flight`, `Auto Deal Alerts`, and inline `Edit target price` controls.
-  - Verifies Stays renders multi-provider comparison links (`Airbnb`, `Booking.com`) and Share modal renders preview/download links.
+  - Verifies Stays renders `VALUE KING`, composite score, sort pills (`Closest to POI`, etc.), 3+ room photos, and multi-provider comparison links (`Airbnb`, `Booking.com`), while Share modal renders preview/download links.
+  - Verifies **Fjord Petrol** Light/Dark switching updates `data-theme`, updates `<meta name="theme-color">` (`#136075` / `#172A33`), invokes `document.startViewTransition` safely when available, and checks `#136075` dossier styling in `server.test.ts`.
 
 ## 3. Verification Commands
 

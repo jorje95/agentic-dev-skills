@@ -1,8 +1,8 @@
 # Citerra — Stage 1: Overview & Capability Map
 
 - **Project Slug:** `citerra`
-- **Status / Stage:** `Implementation (Slices 1–11 Complete · v0.8.0 · Native Expo iOS/Android Companion, Crisp Botanical Eucalyptus & Motion)`
-- **Tech Stack:** Cloudflare Workers + KV (`CITERRA_CACHE`) + D1 (`citerra-db` WEUR) LIVE (`https://citerra-proxy.citerra-backend.workers.dev`), Firebase Hosting (`https://citerra.web.app`), Vite + React 19 (Chrome MV3 Extension `v0.7.0` + Disputed-Only DOM Highlights + Chrome Sync), Expo SDK 53 + React Native 0.79 + Kotlin `ProcessTextActivity.kt` (`v0.8.0` iOS & Android Companion with SQLCipher & Share Sheet), Crisp Botanical Eucalyptus Shared UI (`@citerra/ui`)
+- **Status / Stage:** `Implementation (Slices 1–12 Complete · v0.9.0 · Unified Design Language Eucalyptus Spruce N4 + Live Web & Edge Deploy)`
+- **Tech Stack:** Cloudflare Workers + KV (`CITERRA_CACHE`) + D1 (`citerra-db` WEUR) LIVE (`https://citerra-proxy.citerra-backend.workers.dev`), Firebase Hosting LIVE (`https://citerra.web.app`), Vite + React 19 + Tailwind v4 `@theme inline` + Self-Hosted Geist/Instrument Serif/JetBrains Mono (Chrome MV3 Extension `v0.9.0` + Disputed-Only DOM Highlights + Chrome Sync), Expo SDK 53 + React Native 0.79 + Kotlin `ProcessTextActivity.kt` (`v0.9.0` iOS & Android Companion with SQLCipher & Share Sheet), Unified Design Language `eucalyptus-spruce` Shared UI (`@citerra/ui`)
 - **Workspace / Repo:** `/workspace/citerra` (`github.com/jorje95/citerra` — Private)
 - **Google Drive Living Design Doc:** [`Citerra — Architecture, Factuality & Economics Design Doc`](https://docs.google.com/document/d/1LgM6ScrmqPcp2KjpKu5jNQ1enIE2zAk1WgYiO3JNsiA/edit) (Doc ID: `1LgM6ScrmqPcp2KjpKu5jNQ1enIE2zAk1WgYiO3JNsiA`, Folder: `Citerra app` / `1Wjy8DeSVSfQXRCMjjp48FvXwOGVR9hyi`, Local Source: `docs/DESIGN_DOC.md`)
 - **Last Updated:** 2026-12-07

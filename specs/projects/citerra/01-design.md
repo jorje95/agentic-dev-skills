@@ -2,7 +2,7 @@
 
 - **Project Slug:** `citerra`
 - **Parent Spec:** [00-overview.md](./00-overview.md)
-- **Last Updated:** 2026-11-15
+- **Last Updated:** 2026-12-07
 
 ---
 
@@ -245,3 +245,13 @@ export const TelemetryBatchRequestSchema = z.object({
   3. **3-Layer Verification Engine:** (a) **Atomic Claim Decomposer** (`decomposeAtomicClaims` in `@citerra/core`, max 3 check-worthy standalone claims), (b) **Structured Date/Year/Number/Entity Conflict Engine** (`detectStructuredConflicts` + Wikidata triple comparator), and (c) **Stable Chrome 138+ `LanguageModel` (Gemini Nano)** progressive semantic NLI + quote grounding guarded by a `2000ms` abort timeout.
   4. **Progressive Side Panel UX:** Emit fast-pass partial results (`< 1.5s`) followed by refined atomic checklist + inline conflict diffs + citation stance tags before the 5-second mark.
 - **Consequences:** Dramatically reduces false positives on subtle numerical/date lies, covers breaking news and multilingual encyclopedic/medical/scientific claims at \$0/user, and establishes clean contracts for Citerra Pro (Deep Verify).
+
+### ADR-005: Unified Design Language — Locked Theme N4 (`eucalyptus-spruce`), Self-Hosted Typography & Motion Stack
+- **Status:** Accepted (2026-12-07 · `v0.9.0`)
+- **Context:** Standardizing all Citerra surfaces (Web `citerra.web.app`, Chrome MV3 Extension Side Panel & Shadow DOM overlays, and Expo React Native Mobile Companion) under our global `unified-design-language` (v1.2.1) + `intentional-product-design` guardrails.
+- **Decision:**
+  1. **Single Locked Dual-Mode Theme:** **Theme N4 · `eucalyptus-spruce`** (chromatic zero-white `#E2EAE3`/`#EDF3EE`/`#1E6349` Light; zero-black `#1B2D29`/`#243A35`/`#7AD6A8` Dark) via the 13 semantic OKLCH/Hex tokens (`--bg`…`--info`) activated with `[data-theme="eucalyptus-spruce"]` + `[data-mode="light|dark"]` and Tailwind v4 `@theme inline`.
+  2. **Self-Hosted Typography:** Bundle `@fontsource-variable/geist`, `@fontsource/instrument-serif`, and `@fontsource-variable/jetbrains-mono` offline (zero CDN fetches), enforce `tabular-nums` on every numeric figure, and maintain a strict `>= 12px` readable text floor.
+  3. **Concentric Radii & Clipping:** `10px` cards / `14px` popovers / `20px` mobile sheets → `6px` controls / `4px` inner badges, using `overflow: clip` on Web and `clippedSurface()` (`borderRadius` + `overflow: 'hidden'`) on React Native.
+  4. **Locked Motion Stack:** `0.97` tactile press (`120ms ease-out`), `T1` Blur-Dissolve Scale (`240ms`), `T3` View Transitions (`260ms`), and `T5` 38ms Micro-Stagger (`220ms`, capped `250ms`), all strictly guarded by `prefers-reduced-motion: reduce` / `useReducedMotion()`.
+- **Consequences:** Complete visual, typographic, contrast (WCAG AA/AAA), and motion parity across Desktop Web, Chrome Extension, and iOS/Android.

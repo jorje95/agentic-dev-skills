@@ -29,6 +29,8 @@
   - Verifies **Fjord Petrol** Light/Dark switching (`role="radio"`) updates `data-theme`, updates `<meta name="theme-color">` (`#136075` / `#172A33`), invokes `document.startViewTransition` safely when available, and checks `#136075` dossier + Twin Monstruleti SVG styling in `server.test.ts`.
   - Verifies **V2 Booked Trip Mode** (`Confirmed Round-Trip Flights` CTA `Check Stays`, folding flight-hunting section, Couple vs Per Person split, Stay Shortlist/Booked flow, Photo Lightbox with `ArrowRight`/`Escape`, interactive Prep Progress bar ticks, and `Escape` modal closing).
 
+  - Verifies **V2.1.0 Galleries & Dynamic Route Map**: larger horizontal `PhotoCarousel` in both Stays and Itinerary opening click-to-enlarge `PhotoLightbox` (`Open Listing` / `Open in Maps`), interactive `RouteMap` zoom controls (`1.0×` → `1.5×` → `Fit`), bi-directional transport leg focus syncing with stop timeline, `db.ts` XSS URL sanitization on `itinerary[].stops[].photos`, and `MIN_STAY_REVIEWS = 50` ranking preference in `stayRanking.ts`.
+
 ## 3. Verification Commands
 
 ```bash

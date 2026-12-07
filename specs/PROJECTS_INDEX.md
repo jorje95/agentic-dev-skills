@@ -11,7 +11,7 @@ This is the master index of all projects and their **Hierarchical Living Spec Tr
 | Project ID (`slug`) | Project Name | Current Stage | Tech Stack | Spec Tree Root | Workspace / Repo | Last Updated |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `citerra` | **Citerra** | `Implementation (V1 Slices 1–9 Complete · v0.6.0 · 0.519 Free Core Macro-F1 & DOM Highlights)` | Cloudflare Workers + KV + D1 WEUR LIVE (`$0/mo`), Firebase Hosting, Gemini Decision 1, Chrome MV3 `v0.6.0` + Disputed-Only DOM Highlights + Chrome Sync, React 19, React Native + Expo + Kotlin | [specs/projects/citerra](./projects/citerra/00-overview.md) | `/workspace/citerra` (`jorje95/citerra` — Private) | 2026-12-06 |
-| `2monstruleti-plimbareti` | **2MonstruletiPlimbareti** | `V1.3 Built (`ae5966b`: Value King + Stay Sort + ≥3 Photos · TrueNAS running V1.2 + synced 35-stay BOOKED Japan data)` | React 19 Vite PWA, Node 22 Fastify + `node:sqlite`, Kiwi MCP + OpenBnB Refresher, Gmail SMTP Rich HTML Reports, Docker GHCR + Tailscale Serve | [specs/projects/2monstruleti-plimbareti](./projects/2monstruleti-plimbareti/00-overview.md) | `/workspace/2monstruleti-plimbareti` (`jorje95/2monstruleti-plimbareti` — Private) | 2026-12-07 |
+| `2monstruleti-plimbareti` | **2MonstruletiPlimbareti** | `V1.3.1 Built (3d98512: Value King + Stay Sort + ≥3 Photos + Booked Cron Stay Alerts · TrueNAS on V1.2.0 + synced 35-stay BOOKED Japan sole trip)` | React 19 Vite PWA, Node 22 Fastify + `node:sqlite`, Kiwi MCP + OpenBnB Refresher, Gmail SMTP Rich HTML Reports, Docker GHCR + Tailscale Serve | [specs/projects/2monstruleti-plimbareti](./projects/2monstruleti-plimbareti/00-overview.md) | `/workspace/2monstruleti-plimbareti` (`jorje95/2monstruleti-plimbareti` — Private) | 2026-12-07 |
 
 ---
 
